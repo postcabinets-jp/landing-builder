@@ -28,11 +28,20 @@ export async function createCollection(siteId: string, formData: FormData) {
   if (!user) redirect('/login')
 
   const name = formData.get('name') as string
-  const slug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+  const slug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || `collection-${Date.now().toString(36)}`
 
   const { data, error } = await supabase
     .from('cms_collections')
-    .insert({ site_id: siteId, name, slug, fields: [] })
+    .insert({
+      site_id: siteId,
+      name,
+      slug,
+      // Default fields, so that items can be created right away
+      fields: [
+        { name: 'title', label: 'タイトル', type: 'text', required: true },
+        { name: 'body', label: '本文', type: 'richtext', required: false },
+      ],
+    })
     .select()
     .single()
 

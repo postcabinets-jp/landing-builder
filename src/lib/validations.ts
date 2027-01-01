@@ -87,7 +87,7 @@ export const updateSiteSchema = z
       )
       .optional()
       .nullable(),
-    global_styles: z.record(z.unknown()).optional(),
+    global_styles: z.record(z.string(), z.unknown()).optional(),
   })
   .refine(
     (data) => data.name !== undefined || data.custom_domain !== undefined || data.global_styles !== undefined,
@@ -100,7 +100,7 @@ export const siteIdSchema = z.object({
 
 export const toggleSitePublishSchema = z.object({
   siteId: uuidSchema,
-  isPublished: z.boolean({ required_error: '公開状態は必須です' }),
+  isPublished: z.boolean({ error: '公開状態は必須です' }),
 })
 
 // ---------------------------------------------------------------------------
@@ -120,7 +120,7 @@ export const createPageSchema = z.object({
 export const savePageSchema = z.object({
   pageId: uuidSchema,
   siteId: uuidSchema,
-  content: z.record(z.unknown()).refine(
+  content: z.record(z.string(), z.unknown()).refine(
     (val) => val !== null && val !== undefined,
     { message: 'コンテンツは必須です' },
   ),
@@ -129,7 +129,7 @@ export const savePageSchema = z.object({
 export const togglePagePublishSchema = z.object({
   pageId: uuidSchema,
   siteId: uuidSchema,
-  isPublished: z.boolean({ required_error: '公開状態は必須です' }),
+  isPublished: z.boolean({ error: '公開状態は必須です' }),
 })
 
 export const deletePageSchema = z.object({
@@ -159,7 +159,7 @@ export const collectionFieldSchema = z.object({
     .regex(/^[a-z][a-z0-9_]*$/, 'フィールド名は小文字英字で始まり、小文字英数字とアンダースコアのみ使用できます'),
   label: boundedString('ラベル', 1, 100),
   type: z.enum(['text', 'textarea', 'number', 'boolean', 'date', 'image', 'url', 'email', 'select', 'rich_text'], {
-    errorMap: () => ({ message: '有効なフィールドタイプを選択してください' }),
+    error: '有効なフィールドタイプを選択してください',
   }),
   required: z.boolean().default(false),
 })
@@ -195,21 +195,21 @@ export const deleteCollectionSchema = z.object({
 export const createItemSchema = z.object({
   collectionId: uuidSchema,
   siteId: uuidSchema,
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
 })
 
 export const updateItemSchema = z.object({
   itemId: uuidSchema,
   siteId: uuidSchema,
   collectionId: uuidSchema,
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
 })
 
 export const toggleItemPublishSchema = z.object({
   itemId: uuidSchema,
   siteId: uuidSchema,
   collectionId: uuidSchema,
-  isPublished: z.boolean({ required_error: '公開状態は必須です' }),
+  isPublished: z.boolean({ error: '公開状態は必須です' }),
 })
 
 export const deleteItemSchema = z.object({
@@ -242,7 +242,7 @@ export const uploadMediaSchema = z.object({
     .max(255, 'ファイル名は255文字以内で入力してください')
     .regex(/^[^<>:"/\\|?*\x00-\x1f]+$/, 'ファイル名に使用できない文字が含まれています'),
   mimeType: z.enum(ALLOWED_MIME_TYPES, {
-    errorMap: () => ({ message: '許可されていないファイル形式です' }),
+    error: '許可されていないファイル形式です',
   }),
   sizeBytes: z
     .number()
@@ -262,7 +262,7 @@ export const formSubmissionSchema = z.object({
   siteId: uuidSchema,
   pageId: uuidSchema.optional().nullable(),
   formName: boundedString('フォーム名', 1, 100),
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
 })
 
 // ---------------------------------------------------------------------------

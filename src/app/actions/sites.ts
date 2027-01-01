@@ -40,7 +40,7 @@ export async function createSite(formData: FormData) {
   if (!user) redirect('/login')
 
   const name = formData.get('name') as string
-  const rawSlug = (formData.get('slug') as string) || name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+  const rawSlug = (formData.get('slug') as string) || name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || `site-${Date.now().toString(36)}`
 
   const { data, error } = await supabase
     .from('sites')
