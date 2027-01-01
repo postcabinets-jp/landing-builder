@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import cover from "../../docs/cover.png";
@@ -60,11 +59,6 @@ const features = [
     ]
   }
 ];
-
-export const metadata: Metadata = {
-  title: "Landing Builder | POSTCABINETS",
-  description: "Build pages from blocks and manage CMS collections. ブロックを並べてページを作り、CMSも管理できるアプリです。",
-};
 
 export default function Home() {
   return (

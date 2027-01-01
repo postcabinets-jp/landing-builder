@@ -8,11 +8,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "landing-builder — ノーコードビジュアルサイトビルダー",
-  description: "Webflowのオープンソース代替。ビジュアルエディタ・CMS制限なし・セルフホスト対応。",
+  title: "Landing Builder | POSTCABINETS",
+  description: "Build pages from blocks and manage CMS collections. ブロックを並べてページを作り、CMSも管理できるアプリです。",
   openGraph: {
-    title: "landing-builder",
-    description: "ノーコードで作る。制限なしで運用する。Webflow代替OSSサイトビルダー。",
+    title: "Landing Builder",
+    description: "Build pages from blocks and manage CMS collections. ブロックを並べてページを作り、CMSも管理できるアプリです。",
     type: "website",
   },
 };
